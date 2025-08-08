@@ -14,6 +14,9 @@ Total storage cost for all added assets are logged.
 Asset's parameters are sent as fetch API requests to FastAPI server (just background task in Python, not really main goal of this project).
 Asset list is updated as GET API fetch during web app init.
 
+
+![web-app](docs/asset-management-tool.gif)
+
 ### Setup
 
 **First time**

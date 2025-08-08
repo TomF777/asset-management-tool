@@ -1,0 +1,6 @@
+node_modules
+dist/
+.cache/
+.parcel-cache
+api_server/__pycache__
+api_server/venv

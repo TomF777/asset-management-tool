@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/index.css" />
+
+    <script type="module" src="src/index.js"></script>
+    <title>Asset Manager</title>
+  </head>
+  <body>
+    <nav id="navbar">
+      <a href="#" class="nav-brand">Asset Management Tool</a>
+    </nav>
+
+    <div class="container" id="main">
+      <h2>Add Asset</h2>
+      <form id="create-form">
+        <label for="create-name">Asset type:</label>
+        <select id="create-name">
+          <option value="">Please select</option>
+          <option value="laptop">Laptop</option>
+          <option value="printer">Printer</option>
+          <option value="scanner">Scanner</option>
+          <option value="smartphone">Smartphone</option>
+          <option value="monitor">Monitor</option>
+          <option value="audio-player">Audio Player</option>
+          <option value="tablet">Tablet</option>
+          <option value="server">Server</option>
+          <option value="router">Router</option>
+          <option value="switch">Switch</option>
+        </select>
+
+        <div class="asset-values">
+          <label for="create-price">Price [$]:</label>
+          <input
+            class="asset-input"
+            type="number"
+            id="create-price"
+            min="0"
+            max="5000"
+            placeholder="0$"
+          />
+
+          <label for="create-weight">Weight [g]:</label>
+          <input
+            class="asset-input"
+            type="number"
+            id="create-weight"
+            min="0"
+            max="5000"
+            placeholder="0g"
+          />
+
+          <label for="create-power">Power [W]:</label>
+          <input
+            class="asset-input"
+            type="number"
+            id="create-power"
+            min="0"
+            max="3000"
+            placeholder="0W"
+          />
+
+          <label for="create-asset-id">Asset ID:</label>
+          <input
+            class="asset-input"
+            type="text"
+            id="create-asset-id"
+            minlength="3"
+            maxlength="10"
+            placeholder="..."
+          />
+          <div></div>
+          <input
+            type="submit"
+            class="btn btn-default create-submit"
+            value="Add"
+          />
+        </div>
+      </form>
+      <h2>Statistics</h2>
+      <canvas id="app-chart" width="100%"></canvas>
+      <h2>Log</h2>
+      <div class="card" id="total-storage-costs-container">
+        <h3>Total storage costs: <span id="total-storage-costs">0</span> $</h3>
+      </div>
+      <ul id="asset-list"></ul>
+    </div>
+  </body>
+</html>

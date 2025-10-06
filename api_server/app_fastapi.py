@@ -1,20 +1,9 @@
 """
-    The script handles data from sensors/states as HTTP POST request and stores
-    its value into InfluxDB or additionally applies anomaly detection with 
-    z-score method on sensor data.
-    
-    Input configuration in two files:
-    - analytics_generic_sensors.json -> 
-        list of generic sensors to be monitored with z-score anomaly detection
-        
-    - analytics_vibration_sensors.json ->
-        list of vibration sensors to be monitored with z-score anomaly detection
+FastAPI server to handle HTTP requests for asset management.
 """
-import json
 import os
 from dotenv import load_dotenv
 import logging
-from datetime import datetime, UTC
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -40,24 +29,19 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT"],
     allow_headers=['*'])
 
-# Just simulation of MES data
-production_orders = [
-    {"id": 1, "order_no": 100, "product_key": "900.000.002"}
-]
 
 
-# key=sensor name;  value=object of class 'AnomalyDetectionZscore' for z-score anomaly detection
 app.fields = []
 app.document_data = {"documents": app.fields}
 
 
-#init_app()
-
 
 @app.get("/")
 async def get_assets(pageSize: int = 10):
+    """
+    HTTP GET handler
+    """
     return JSONResponse(app.document_data)
-    #return production_orders[0]
 
 
 @app.post("/")
@@ -72,12 +56,10 @@ async def update_assets(request: Request):
 
     # Validate the incoming data
     try:
-        #state_name = data["StateName"]
-        #state_value = data["StateValue"]
-        print(data)
+        logging.info(data)
         app.fields.append(data)
-        print(f"Document data length: {len(app.fields)}")
-        print(f" Document Data: {app.document_data}")
+        logging.info(f"Document data length: {len(app.fields)}")
+        logging.info(f" Document Data: {app.document_data}")
     except Exception as e:
         logger.error("No valid state data in Json Body of HTTP POST included. \
                         Error: %s", e)
@@ -85,8 +67,6 @@ async def update_assets(request: Request):
     else:
         pass
     return JSONResponse({"Message": "Asset Added Successfully"})
-
-
 
 
 # Main block to run the application using Uvicorn server
